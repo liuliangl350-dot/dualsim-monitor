@@ -35,26 +35,32 @@
 
 ## 📱 环境要求
 
-- Android 11+（在 **Android 17 / ColorOS 17.0.1.201** 上实测）
-- **LSPosed**（Zygisk 版）v2.1.x
-- 作用域：**`system`（系统框架）** + **`com.android.phone`**（建议同时勾上 `android`）
-- 需要用 adb 授予 `WRITE_SECURE_SETTINGS`（模块通过 `Settings.Global` 在 App 与电话进程之间传递配置）
+- **已 root**，并安装 **LSPosed**（Zygisk 版）v2.1.x
+- Android 12+（`minSdk 31`；在 **Android 17 / ColorOS 17.0.1.201** 上实测）
+- LSPosed 作用域：**`system`（系统框架）** + **`com.android.phone`（电话）**
+- 需要给 App 授予 `WRITE_SECURE_SETTINGS`（模块通过 `Settings.Global` 在 App 与电话进程之间传递配置；用 adb 或 root 终端授权，见下文）
 
 ---
 
 ## 📦 安装
 
-1. 安装 APK：`apk/dualsim-4.3.apk`
-2. LSPosed → 启用「双卡流量」→ 作用域勾选 **系统框架（system）**、**电话（com.android.phone）**，保存后**重启手机**
-3. 授权（每次重装后都需要）：
+1. 下载并安装 APK：[apk/dualsim-4.3.apk](apk/dualsim-4.3.apk)
+   - 打开链接后点页面右侧的 **Download raw file / 下载**；也可直接用：[raw 直链](https://github.com/liuliangl350-dot/dualsim-monitor/raw/main/apk/dualsim-4.3.apk)
+2. 打开 LSPosed 管理器 → 启用「双卡流量」→ 作用域勾选 **系统框架（system）** 和 **电话（com.android.phone）**，保存后**重启手机**
+3. 授权（只需一次；卸载 App 或清除应用数据后需重新执行）：
    ```bash
    adb shell pm grant com.dualsim.monitor android.permission.WRITE_SECURE_SETTINGS
-   adb shell pm grant com.dualsim.monitor android.permission.POST_NOTIFICATIONS
    ```
+   没有电脑时，可在手机的 root 终端（如 MT 管理器 / Termux）里执行：
+   ```bash
+   su -c pm grant com.dualsim.monitor android.permission.WRITE_SECURE_SETTINGS
+   ```
+   > 不需要手动授予 `POST_NOTIFICATIONS`：切卡 / 保活通知由「电话」进程（`com.android.phone`）发出。
 4. 打开 App：
+   - 首次打开时允许「电话」权限（用于读取 SIM 信息）
    - 填每张卡的**月额度 MB**（填 0 = 不监控该卡）、**账单日**、**切换阈值**
    - 打开需要的开关，点「保存」
-5. 每次 `adb install` 后 APK 路径会变，LSPosed 的 `modules_config.db` 里旧路径会失效 → 重装模块后**重启手机**，或在 LSPosed 管理器里重新勾选一次作用域
+5. 重装 / 更新本模块后如果发现不生效：在 LSPosed 管理器里把本模块**停用再启用**一次（或重新勾选一次作用域），然后**重启手机**。
 
 ---
 
@@ -93,9 +99,9 @@ dualsim-gh/
 1. **剩余量是算出来的**：`剩余 = 你填的月额度 − 本计费周期系统已用`。运营商侧的赠量、达量限速、结转流量不参与计算。
 2. **不要与 SIM / 设备信息伪装工具同时使用**（anydoor、虚拟定位、机型伪装等）。它们伪造的 `fake_phone` / `fake_imsi` / `fake_iccid` / 屏蔽信号会让模块读到假数据，出现"读不到卡 / 两张卡 IMSI 相同 / 号码错乱 / 切卡异常"。这不是模块的 bug——本项目开发时就踩过这个坑，详见 [docs/开发记录.md](docs/开发记录.md)。
 3. **切卡瞬间会断一下数据**，属正常现象。
-4. **模块改动的系统项**（仅这些，不修改任何系统文件）：
+4. **模块用到的系统项**（仅这些，不修改任何系统文件）：
    - `Settings.Global`：`dualsim_cfg` / `dualsim_status` / `dualsim_cmd` / `dualsim_log`
-   - 权限：`WRITE_SECURE_SETTINGS`、`POST_NOTIFICATIONS`
+   - 权限：`WRITE_SECURE_SETTINGS`
    - LSPosed：仅本模块的 `apk_path` 和 scope
 5. **通知以「电话」进程的身份发出**（系统限制，无法改成 App 自己的身份）。
 6. **仅在 一加 15 / ColorOS 17 实测**，其他 ROM 或版本请自行验证；测试前建议先备份。
