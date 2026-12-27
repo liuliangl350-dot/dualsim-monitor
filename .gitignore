@@ -1,0 +1,9 @@
+# 构建产物
+build/
+*.idsig
+*.keystore
+*.jks
+
+# Python
+__pycache__/
+*.pyc
