@@ -45,8 +45,8 @@
 ## 📦 安装
 
 1. 下载并安装 APK（任选一种）：
-   - 推荐：[Releases 下载页](https://github.com/liuliangl350-dot/dualsim-monitor/releases/latest)，点 `dualsim-4.3.apk`
-   - 或：[apk/dualsim-4.3.apk](apk/dualsim-4.3.apk)（打开后点页面右侧的 **Download raw file / 下载**）；[raw 直链](https://github.com/liuliangl350-dot/dualsim-monitor/raw/main/apk/dualsim-4.3.apk)
+   - 推荐：[Releases 下载页](https://github.com/liuliangl350-dot/dualsim-monitor/releases/latest)，点 `dualsim-4.4.apk`（v4.4 加入了 LSPosed 推荐作用域）
+   - 或：[apk/dualsim-4.4.apk](apk/dualsim-4.4.apk)（打开后点页面右侧的 **Download raw file / 下载**）；[raw 直链](https://github.com/liuliangl350-dot/dualsim-monitor/raw/main/apk/dualsim-4.4.apk)
 2. 打开 LSPosed 管理器 → 启用「双卡流量」→ 作用域勾选 **系统框架（system）** 和 **电话（com.android.phone）**，保存后**重启手机**
 3. 授权（只需一次；卸载 App 或清除应用数据后需重新执行）：
    ```bash
